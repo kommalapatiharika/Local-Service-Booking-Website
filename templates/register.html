@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ServiceConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% include 'partials/navbar.html' %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <h1>Create Account</h1>
+        <p>Join ServiceConnect today.</p>
+
+        <form id="registerForm">
+
+            <label>Full Name</label>
+            <input type="text"
+                   placeholder="Enter your name"
+                   required>
+
+            <label>Email Address</label>
+            <input type="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Phone Number</label>
+            <input type="tel"
+                   placeholder="Enter your phone number"
+                   required>
+
+            <label>Password</label>
+            <input type="password"
+                   placeholder="Create a password"
+                   required minlength="8">
+
+            <label>Register As</label>
+            <select name="role" required>
+                <option value="customer">Customer</option>
+                <option value="provider"
+                    {% if request.args.get('role') == 'provider' %}
+                    selected
+                    {% endif %}>
+                    Service Provider
+                </option>
+            </select>
+
+            <button type="submit" class="full-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="/login">Login here</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% include 'partials/footer.html' %}
+
+</body>
+</html>

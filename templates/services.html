@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Services | ServiceConnect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+{% include 'partials/navbar.html' %}
+
+<section class="page-banner">
+    <h1>Explore Our Services</h1>
+    <p>Find professionals for your everyday needs.</p>
+</section>
+
+<section class="services-section">
+
+    <form action="/services" method="GET"
+          class="search-box service-search">
+
+        <input type="text"
+               name="search"
+               value="{{ search }}"
+               placeholder="Search services...">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <div class="service-grid">
+
+        {% for service in services %}
+
+        <div class="service-card">
+
+            <div class="service-icon">
+                {{ service.icon }}
+            </div>
+
+            <h3>{{ service.name }}</h3>
+
+            <p>{{ service.description }}</p>
+
+            <p class="price">
+                Starting at ₹{{ service.price }}
+            </p>
+
+            <a href="/provider/1"
+               class="primary-btn">
+                View Details
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <p>No matching services found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% include 'partials/footer.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

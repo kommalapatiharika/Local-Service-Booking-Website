@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Details | ServiceConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% include 'partials/navbar.html' %}
+
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="category-icon">⚡</div>
+        <h1>Electrical Professional</h1>
+        <p>Demo Service Provider</p>
+        <p>Experience: 3 years</p>
+        <p>Location: Your local area</p>
+        <p class="price">Starting at ₹299</p>
+        <a href="/booking/1" class="primary-btn">Book This Service</a>
+    </div>
+</section>
+
+{% include 'partials/footer.html' %}
+
+</body>
+</html>

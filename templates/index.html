@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ServiceConnect | Local Services</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+{% include 'partials/navbar.html' %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tagline">
+            YOUR TRUSTED LOCAL SERVICE PARTNER
+        </span>
+
+        <h1>
+            Find the Right Professional
+            <span>For Every Need</span>
+        </h1>
+
+        <p>
+            Book trusted electricians, plumbers,
+            cleaners and other professionals
+            near your location.
+        </p>
+
+        <form action="/services" method="GET"
+              class="search-box">
+
+            <input type="text"
+                   name="search"
+                   placeholder="What service do you need?"
+                   required>
+
+            <button type="submit">
+                Search Services
+            </button>
+
+        </form>
+
+        <p class="trust-text">
+            Simple booking. Trusted professionals.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="categories">
+
+    <div class="section-heading">
+        <span>OUR SERVICES</span>
+        <h2>What Do You Need Help With?</h2>
+        <p>Choose from our popular service categories.</p>
+    </div>
+
+    <div class="category-grid">
+
+        <a href="/services?search=Electrical"
+           class="category-card">
+            <div class="category-icon">⚡</div>
+            <h3>Electrical</h3>
+            <p>Electrical repairs and installations</p>
+        </a>
+
+        <a href="/services?search=Plumbing"
+           class="category-card">
+            <div class="category-icon">🔧</div>
+            <h3>Plumbing</h3>
+            <p>Pipe repairs and water services</p>
+        </a>
+
+        <a href="/services?search=Cleaning"
+           class="category-card">
+            <div class="category-icon">🧹</div>
+            <h3>Cleaning</h3>
+            <p>Professional home cleaning</p>
+        </a>
+
+        <a href="/services?search=Painting"
+           class="category-card">
+            <div class="category-icon">🎨</div>
+            <h3>Painting</h3>
+            <p>Home painting services</p>
+        </a>
+
+        <a href="/services?search=Tutoring"
+           class="category-card">
+            <div class="category-icon">📚</div>
+            <h3>Tutoring</h3>
+            <p>Learn from skilled tutors</p>
+        </a>
+
+        <a href="/services"
+           class="category-card">
+            <div class="category-icon">🏠</div>
+            <h3>Other Services</h3>
+            <p>Explore more local services</p>
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="how-it-works" id="how-it-works">
+
+    <div class="section-heading">
+        <span>SIMPLE PROCESS</span>
+        <h2>How ServiceConnect Works</h2>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <h2>01</h2>
+            <h3>Choose a Service</h3>
+            <p>Browse and select the service you need.</p>
+        </div>
+
+        <div class="step-card">
+            <h2>02</h2>
+            <h3>Select a Professional</h3>
+            <p>Explore provider profiles and prices.</p>
+        </div>
+
+        <div class="step-card">
+            <h2>03</h2>
+            <h3>Book an Appointment</h3>
+            <p>Choose your preferred date and time.</p>
+        </div>
+
+        <div class="step-card">
+            <h2>04</h2>
+            <h3>Get Your Service</h3>
+            <p>Track your booking and receive the service.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="provider-banner">
+
+    <h2>Are You a Service Professional?</h2>
+
+    <p>Join our platform and connect with customers.</p>
+
+    <a href="/register?role=provider"
+       class="primary-btn">
+        Become a Provider
+    </a>
+
+</section>
+
+{% include 'partials/footer.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
